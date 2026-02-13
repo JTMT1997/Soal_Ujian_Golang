@@ -1,0 +1,105 @@
+{{define "exam.html"}}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Title}}</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f1f3f5;
+        }
+        .card {
+            border-radius: 12px;
+        }
+        .question-card {
+            border-left: 5px solid #0d6efd;
+        }
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container my-5">
+    <div class="card shadow">
+        <div class="card-body">
+            <a href="/" class="btn btn-outline-primary btn-sm">
+                    ← Kembali
+                </a>
+            <h3 class="mb-4 text-center">📝 {{.Title}}</h3>
+
+            <form method="POST" action="/result">
+
+                {{range .Questions}}
+                <div class="card question-card mb-4 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">
+                            {{.ID}}. {{.Question}}
+                        </h6>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" 
+                                   type="radio" 
+                                   name="question_{{.ID}}" 
+                                   value="A" 
+                                   required>
+                            <label class="form-check-label">
+                                A. {{.A}}
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" 
+                                   type="radio" 
+                                   name="question_{{.ID}}" 
+                                   value="B">
+                            <label class="form-check-label">
+                                B. {{.B}}
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" 
+                                   type="radio" 
+                                   name="question_{{.ID}}" 
+                                   value="C">
+                            <label class="form-check-label">
+                                C. {{.C}}
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" 
+                                   type="radio" 
+                                   name="question_{{.ID}}" 
+                                   value="D">
+                            <label class="form-check-label">
+                                D. {{.D}}
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+                {{end}}
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success px-4">
+                        ✅ Kirim Jawaban
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+{{end}}

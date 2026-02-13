@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <!-- Materialize CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+            background: #f5f5f5;
+        }
+        main {
+            flex: 1 0 auto;
+        }
+        .container {
+            margin-top: 50px;
+            max-width: 400px;
+        }
+        .card {
+            padding: 20px;
+        }
+        .error-message {
+            color: red;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<main>
+    <div class="container">
+        <div class="card z-depth-3">
+            <h4 class="center-align">Register</h4>
+            {{if .}}<p class="error-message center-align">{{.}}</p>{{end}}
+            <form method="POST">
+                <div class="input-field">
+                    <input id="username" type="text" name="username" required>
+                    <label for="username">Username</label>
+                </div>
+                <div class="input-field">
+                    <input id="password" type="password" name="password" required>
+                    <label for="password">Password</label>
+                </div>
+                <div class="center-align">
+                    <button class="btn waves-effect waves-light" type="submit">Register</button>
+                </div>
+            </form>
+            <div class="center-align" style="margin-top: 15px;">
+                <a href="/login">Login</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Materialize JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

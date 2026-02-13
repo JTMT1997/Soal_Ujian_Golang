@@ -1,0 +1,89 @@
+{{define "admin/questions_add.html"}}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Soal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            border-radius: 12px;
+        }
+        textarea {
+            resize: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-body">
+
+            <h3 class="mb-4">➕ Tambah Soal Baru</h3>
+
+            <form method="POST" action="/admin/questions/add">
+
+                <div class="mb-3">
+                    <label class="form-label">Soal</label>
+                    <textarea name="question" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pilihan A</label>
+                        <input type="text" name="a" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pilihan B</label>
+                        <input type="text" name="b" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pilihan C</label>
+                        <input type="text" name="c" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pilihan D</label>
+                        <input type="text" name="d" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Jawaban Benar</label>
+                    <select name="correct" class="form-select" required>
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="/admin/questions" class="btn btn-outline-secondary btn-sm">
+                        ← Kembali
+                    </a>
+
+                    <button type="submit" class="btn btn-success btn-sm">
+                        💾 Simpan Soal
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+{{end}}
